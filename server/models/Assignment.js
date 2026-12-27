@@ -1,0 +1,34 @@
+// server/models/Assignment.js
+const mongoose = require("mongoose");
+
+const assignmentSchema = new mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    description: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    course: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Course",
+      required: true,
+    },
+    dueDate: {
+      type: Date,
+      required: true,
+    },
+    maxScore: {
+      type: Number,
+      required: true,
+      default: 100,
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Assignment", assignmentSchema);
